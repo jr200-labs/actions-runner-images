@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.9](https://github.com/jr200-labs/actions-runner-images/compare/v0.3.8...v0.3.9) (2026-11-30)
+
+
+### Bug Fixes
+
+* make the user cache writable by the runner ([#87](https://github.com/jr200-labs/actions-runner-images/issues/87)) ([49f19a6](https://github.com/jr200-labs/actions-runner-images/commit/49f19a6c1b0c84c5674deff7e6e6a64ee5474845))
+
 ## [0.3.8](https://github.com/jr200-labs/actions-runner-images/compare/v0.3.7...v0.3.8) (2026-11-30)
 
 
