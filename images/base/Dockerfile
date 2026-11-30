@@ -6,8 +6,7 @@
 # pip jobs that compile C extensions (e.g. mariadb, cryptography) succeed
 # on-runner instead of failing with "gcc not found" or missing headers.
 #
-# Keep this image minimal. Per-variant extras (rust toolchain, go etc.)
-# belong in sibling images/<variant>/Dockerfile layers that FROM this one.
+# Keep this image focused on tools used by shared CI workflows.
 
 FROM ghcr.io/actions/actions-runner:2.338.2
 
@@ -90,7 +89,7 @@ RUN ARCH=$(dpkg --print-architecture) \
         -o /usr/local/bin/yq \
     && chmod 0755 /usr/local/bin/yq
 
-# CI executables are installed once per image, without compiler toolchains.
+# Install shared CI executables once per image.
 # renovate: datasource=github-releases depName=cocogitto/cocogitto
 ARG COCOGITTO_VERSION=7.0.0
 # renovate: datasource=github-releases depName=rhysd/actionlint
@@ -107,6 +106,22 @@ RUN bash /tmp/install-ci-tools.sh "$TARGETARCH" "$COCOGITTO_VERSION" \
     && rm /tmp/install-ci-tools.sh \
     && chown -R runner:runner /opt/hostedtoolcache
 
+# renovate: datasource=node-version depName=node
+ARG NODE_VERSION=26.13.1
+# renovate: datasource=npm depName=@pnpm/exe
+ARG PNPM_VERSION=12.23.0
+# renovate: datasource=github-tags depName=rust-lang/rust
+ARG RUST_VERSION=1.100.0
+# renovate: datasource=npm depName=playwright
+ARG PLAYWRIGHT_VERSION=1.65.1
+COPY scripts/install-language-tools.sh /tmp/install-language-tools.sh
+RUN bash /tmp/install-language-tools.sh "$TARGETARCH" "$NODE_VERSION" \
+      "$PNPM_VERSION" "$RUST_VERSION" "$PLAYWRIGHT_VERSION" \
+    && rm /tmp/install-language-tools.sh \
+    && chown -R runner:runner /opt/hostedtoolcache/node /opt/runner-toolchains /home/runner/.cache/ms-playwright
+
 ENV RUNNER_TOOL_CACHE=/opt/hostedtoolcache
+ENV RUSTUP_HOME=/opt/runner-toolchains/rustup
+ENV PATH=/opt/runner-toolchains/cargo/bin:$PATH
 
 USER runner
