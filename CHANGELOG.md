@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.8](https://github.com/jr200-labs/actions-runner-images/compare/v0.3.7...v0.3.8) (2026-11-30)
+
+
+### Features
+
+* **ci:** preinstall language toolchains and Chromium in the base runner ([#82](https://github.com/jr200-labs/actions-runner-images/issues/82)) ([d46b02b](https://github.com/jr200-labs/actions-runner-images/commit/d46b02bdafeaf41d0f4d4598489148c88ab12515))
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([#79](https://github.com/jr200-labs/actions-runner-images/issues/79)) ([f87f7b5](https://github.com/jr200-labs/actions-runner-images/commit/f87f7b57861634d73d6c98e4467ef97ca1c9ccae))
+* **deps:** update dependency jr200-labs/github-action-templates to shared-v0.1.114 ([#84](https://github.com/jr200-labs/actions-runner-images/issues/84)) ([c3c3c37](https://github.com/jr200-labs/actions-runner-images/commit/c3c3c373967ff03b3ac8d950720dcc8ef34a05fb))
+* **deps:** update dependency jr200-labs/github-action-templates to shared-v0.1.96 ([#78](https://github.com/jr200-labs/actions-runner-images/issues/78)) ([af36e9e](https://github.com/jr200-labs/actions-runner-images/commit/af36e9e12886ed40fff41d662d3c44b87b5397da))
+* **deps:** update dependency rust-lang/rust to v1.100.1 ([#85](https://github.com/jr200-labs/actions-runner-images/issues/85)) ([fc7cf06](https://github.com/jr200-labs/actions-runner-images/commit/fc7cf061a930e4e4100e6862b5bf016701a93ae3))
+* **deps:** update docker/dockerfile docker tag to v1.29 ([#81](https://github.com/jr200-labs/actions-runner-images/issues/81)) ([65bbde8](https://github.com/jr200-labs/actions-runner-images/commit/65bbde8448965e8d113df2286e0ae6fdde31e887))
+* **deps:** update github-actions ([#86](https://github.com/jr200-labs/actions-runner-images/issues/86)) ([e20ace8](https://github.com/jr200-labs/actions-runner-images/commit/e20ace861b0a85f146d8b843e84a0be25d362185))
+* **deps:** update peter-evans/create-pull-request action to v8.1.2 ([#80](https://github.com/jr200-labs/actions-runner-images/issues/80)) ([4f34bf7](https://github.com/jr200-labs/actions-runner-images/commit/4f34bf7e53117a16a7da99973a488fb721f7db59))
+
 ## [0.3.7](https://github.com/jr200-labs/actions-runner-images/compare/v0.3.6...v0.3.7) (2026-11-08)
 
 
