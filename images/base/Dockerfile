@@ -111,7 +111,7 @@ ARG NODE_VERSION=26.13.1
 # renovate: datasource=npm depName=@pnpm/exe
 ARG PNPM_VERSION=12.23.0
 # renovate: datasource=github-tags depName=rust-lang/rust
-ARG RUST_VERSION=1.100.0
+ARG RUST_VERSION=1.100.1
 # renovate: datasource=npm depName=playwright
 ARG PLAYWRIGHT_VERSION=1.65.1
 COPY scripts/install-language-tools.sh /tmp/install-language-tools.sh
