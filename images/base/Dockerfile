@@ -118,6 +118,7 @@ COPY scripts/install-language-tools.sh /tmp/install-language-tools.sh
 RUN bash /tmp/install-language-tools.sh "$TARGETARCH" "$NODE_VERSION" \
       "$PNPM_VERSION" "$RUST_VERSION" "$PLAYWRIGHT_VERSION" \
     && rm /tmp/install-language-tools.sh \
+    && chown runner:runner /home/runner/.cache \
     && chown -R runner:runner /opt/hostedtoolcache/node /opt/runner-toolchains /home/runner/.cache/ms-playwright
 
 ENV RUNNER_TOOL_CACHE=/opt/hostedtoolcache
@@ -125,3 +126,4 @@ ENV RUSTUP_HOME=/opt/runner-toolchains/rustup
 ENV PATH=/opt/runner-toolchains/cargo/bin:$PATH
 
 USER runner
+RUN cache_probe=$(mktemp -d /home/runner/.cache/write-test.XXXXXX) && rmdir "$cache_probe"
