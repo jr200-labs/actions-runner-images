@@ -107,13 +107,13 @@ RUN bash /tmp/install-ci-tools.sh "$TARGETARCH" "$COCOGITTO_VERSION" \
     && chown -R runner:runner /opt/hostedtoolcache
 
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION=26.13.1
+ARG NODE_VERSION=26.14.0
 # renovate: datasource=npm depName=@pnpm/exe
-ARG PNPM_VERSION=12.23.0
+ARG PNPM_VERSION=12.26.0
 # renovate: datasource=github-tags depName=rust-lang/rust
 ARG RUST_VERSION=1.100.1
 # renovate: datasource=npm depName=playwright
-ARG PLAYWRIGHT_VERSION=1.65.1
+ARG PLAYWRIGHT_VERSION=1.65.2
 COPY scripts/install-language-tools.sh /tmp/install-language-tools.sh
 RUN bash /tmp/install-language-tools.sh "$TARGETARCH" "$NODE_VERSION" \
       "$PNPM_VERSION" "$RUST_VERSION" "$PLAYWRIGHT_VERSION" \
