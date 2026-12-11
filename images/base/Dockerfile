@@ -95,7 +95,7 @@ ARG COCOGITTO_VERSION=7.0.0
 # renovate: datasource=github-releases depName=rhysd/actionlint
 ARG ACTIONLINT_VERSION=v1.7.12
 # renovate: datasource=github-releases depName=golangci/golangci-lint
-ARG GOLANGCI_LINT_VERSION=v2.15.0
+ARG GOLANGCI_LINT_VERSION=v2.16.0
 # CodeQL uses bundle tags; regex versioning excludes Action release tags.
 # renovate: datasource=github-releases depName=github/codeql-action versioning=regex:^codeql-bundle-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
 ARG CODEQL_VERSION=codeql-bundle-v2.27.6
@@ -107,13 +107,13 @@ RUN bash /tmp/install-ci-tools.sh "$TARGETARCH" "$COCOGITTO_VERSION" \
     && chown -R runner:runner /opt/hostedtoolcache
 
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION=26.13.1
+ARG NODE_VERSION=26.15.0
 # renovate: datasource=npm depName=@pnpm/exe
-ARG PNPM_VERSION=12.23.0
+ARG PNPM_VERSION=12.29.0
 # renovate: datasource=github-tags depName=rust-lang/rust
 ARG RUST_VERSION=1.100.1
 # renovate: datasource=npm depName=playwright
-ARG PLAYWRIGHT_VERSION=1.65.1
+ARG PLAYWRIGHT_VERSION=1.66.0
 COPY scripts/install-language-tools.sh /tmp/install-language-tools.sh
 RUN bash /tmp/install-language-tools.sh "$TARGETARCH" "$NODE_VERSION" \
       "$PNPM_VERSION" "$RUST_VERSION" "$PLAYWRIGHT_VERSION" \
