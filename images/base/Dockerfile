@@ -8,7 +8,7 @@
 #
 # Keep this image focused on tools used by shared CI workflows.
 
-FROM ghcr.io/actions/actions-runner:2.338.2
+FROM ghcr.io/actions/actions-runner:2.339.0
 
 # Build args consumed by build_docker_image_multiplatform (informational;
 # the image itself is arch-agnostic — apt picks the right arch at install).
