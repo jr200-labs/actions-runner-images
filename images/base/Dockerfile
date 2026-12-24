@@ -79,7 +79,7 @@ RUN apt-get update \
 # binary, not in apt, so install directly. Pinned via Renovate (regex
 # manager on this RUN line).
 # renovate: datasource=github-tags depName=mikefarah/yq
-ARG YQ_VERSION=v4.54.3
+ARG YQ_VERSION=v4.55.1
 # hadolint ignore=DL4006
 RUN ARCH=$(dpkg --print-architecture) \
     && curl --fail --show-error --location \
@@ -95,10 +95,10 @@ ARG COCOGITTO_VERSION=7.0.0
 # renovate: datasource=github-releases depName=rhysd/actionlint
 ARG ACTIONLINT_VERSION=v1.7.12
 # renovate: datasource=github-releases depName=golangci/golangci-lint
-ARG GOLANGCI_LINT_VERSION=v2.15.0
+ARG GOLANGCI_LINT_VERSION=v2.16.0
 # CodeQL uses bundle tags; regex versioning excludes Action release tags.
 # renovate: datasource=github-releases depName=github/codeql-action versioning=regex:^codeql-bundle-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
-ARG CODEQL_VERSION=codeql-bundle-v2.27.6
+ARG CODEQL_VERSION=codeql-bundle-v2.27.7
 ARG TARGETARCH
 COPY scripts/install-ci-tools.sh /tmp/install-ci-tools.sh
 RUN bash /tmp/install-ci-tools.sh "$TARGETARCH" "$COCOGITTO_VERSION" \
@@ -107,13 +107,13 @@ RUN bash /tmp/install-ci-tools.sh "$TARGETARCH" "$COCOGITTO_VERSION" \
     && chown -R runner:runner /opt/hostedtoolcache
 
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION=26.13.1
+ARG NODE_VERSION=26.15.1
 # renovate: datasource=npm depName=@pnpm/exe
-ARG PNPM_VERSION=12.23.0
+ARG PNPM_VERSION=12.30.1
 # renovate: datasource=github-tags depName=rust-lang/rust
-ARG RUST_VERSION=1.100.1
+ARG RUST_VERSION=1.101.0
 # renovate: datasource=npm depName=playwright
-ARG PLAYWRIGHT_VERSION=1.65.1
+ARG PLAYWRIGHT_VERSION=1.66.1
 COPY scripts/install-language-tools.sh /tmp/install-language-tools.sh
 RUN bash /tmp/install-language-tools.sh "$TARGETARCH" "$NODE_VERSION" \
       "$PNPM_VERSION" "$RUST_VERSION" "$PLAYWRIGHT_VERSION" \
