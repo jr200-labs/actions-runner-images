@@ -126,6 +126,8 @@ ENV RUSTUP_HOME=/opt/runner-toolchains/rustup
 ENV PATH=/opt/runner-toolchains/cargo/bin:$PATH
 
 # Pin the binary and its digest together when updating the runner toolchain.
+# Bazel opens its shared install lock for writing even after extraction. Give
+# the runner group access to that lock while keeping the installation root-owned.
 ARG BAZEL_VERSION=9.4.0
 ARG BAZEL_LINUX_AMD64_SHA256=f7d70d1e2a3d34957b5dfe9c6af5951d86067c3ae0da424bbd8418c01fad7685
 ARG BAZEL_LINUX_ARM64_SHA256=5d9b8944bccfe51e6de6926299f3f66a7032d02fd8c946a91caf9f3969ed18f1
@@ -144,7 +146,9 @@ RUN case "$TARGETARCH" in \
     && sha256sum --check --strict "$tool/bazel.sha256" \
     && chmod 0755 "$tool/bazel-real" \
     && test "$("$tool/bazel" --version)" = "bazel $BAZEL_VERSION" \
-    && "$tool/bazel" --batch version
+    && "$tool/bazel" --batch version \
+    && chgrp runner "$tool/install.lock" \
+    && chmod 0664 "$tool/install.lock"
 
 USER runner
 RUN "/opt/runner-toolchains/bazel/$BAZEL_VERSION/bazel" --batch version \
