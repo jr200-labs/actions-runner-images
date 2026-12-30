@@ -18,6 +18,9 @@ development headers, CI tools, and language runtimes used by downstream workflow
 - `file`, used by CodeQL's Go tracing.
 - Node in the Actions tool cache and on `PATH`, and standalone pnpm.
 - Rust, Cargo, rustfmt and Clippy under `/opt/runner-toolchains`.
+- A checksum-pinned Bazel binary and extracted install base under
+  `/opt/runner-toolchains/bazel/<version>`. Callers can select that version
+  when it matches their `.bazelversion`.
 - Playwright Chromium headless shell and FFmpeg in the runner user's browser cache.
 
 Tool versions are pinned in annotated Docker build arguments and tracked by

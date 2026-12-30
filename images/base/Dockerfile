@@ -125,5 +125,27 @@ ENV RUNNER_TOOL_CACHE=/opt/hostedtoolcache
 ENV RUSTUP_HOME=/opt/runner-toolchains/rustup
 ENV PATH=/opt/runner-toolchains/cargo/bin:$PATH
 
+# Pin the binary and its digest together when updating the runner toolchain.
+ARG BAZEL_VERSION=9.4.0
+ARG BAZEL_LINUX_AMD64_SHA256=f7d70d1e2a3d34957b5dfe9c6af5951d86067c3ae0da424bbd8418c01fad7685
+ARG BAZEL_LINUX_ARM64_SHA256=5d9b8944bccfe51e6de6926299f3f66a7032d02fd8c946a91caf9f3969ed18f1
+COPY --chmod=0755 scripts/run-preinstalled-bazel.sh /opt/runner-toolchains/bazel/${BAZEL_VERSION}/bazel
+RUN case "$TARGETARCH" in \
+      amd64) bazel_arch=x86_64; checksum="$BAZEL_LINUX_AMD64_SHA256" ;; \
+      arm64) bazel_arch=arm64; checksum="$BAZEL_LINUX_ARM64_SHA256" ;; \
+      *) exit 1 ;; \
+    esac \
+    && tool="/opt/runner-toolchains/bazel/$BAZEL_VERSION" \
+    && install -d -m 0755 "$tool" \
+    && install -d -m 0755 -o runner -g runner "$tool/install" \
+    && curl --fail --show-error --location --retry 5 --connect-timeout 10 --max-time 120 \
+       "https://releases.bazel.build/$BAZEL_VERSION/release/bazel-$BAZEL_VERSION-linux-$bazel_arch" \
+       -o "$tool/bazel-real" \
+    && printf '%s  %s\n' "$checksum" "$tool/bazel-real" | sha256sum --check --strict \
+    && chmod 0755 "$tool/bazel-real"
+
 USER runner
+RUN tool="/opt/runner-toolchains/bazel/$BAZEL_VERSION" \
+    && test "$("$tool/bazel" --version)" = "bazel $BAZEL_VERSION" \
+    && "$tool/bazel" --batch version
 RUN cache_probe=$(mktemp -d /home/runner/.cache/write-test.XXXXXX) && rmdir "$cache_probe"
