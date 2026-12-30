@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.10](https://github.com/jr200-labs/actions-runner-images/compare/v0.3.9...v0.3.10) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([#90](https://github.com/jr200-labs/actions-runner-images/issues/90)) ([4bd6976](https://github.com/jr200-labs/actions-runner-images/commit/4bd69766cace634534d6c2cc550b1315ccd0fda2))
+* **deps:** update ghcr.io/actions/actions-runner docker tag to v2.339.1 ([#91](https://github.com/jr200-labs/actions-runner-images/issues/91)) ([d745958](https://github.com/jr200-labs/actions-runner-images/commit/d745958d4152f1282d458256a7a7d69812c3309d))
+* **deps:** update peter-evans/create-pull-request action to v8.1.5 ([#96](https://github.com/jr200-labs/actions-runner-images/issues/96)) ([675f31a](https://github.com/jr200-labs/actions-runner-images/commit/675f31a82cfe44801ebe63eeb95033d74930f80a))
+* **deps:** update peter-evans/create-pull-request action to v8.1.5 ([#99](https://github.com/jr200-labs/actions-runner-images/issues/99)) ([a916355](https://github.com/jr200-labs/actions-runner-images/commit/a9163554083ac259cd94a790689f14568a8cbf2f))
+
+
+### Build System
+
+* preinstall Bazel in the ARC runner image ([#97](https://github.com/jr200-labs/actions-runner-images/issues/97)) ([c908fd2](https://github.com/jr200-labs/actions-runner-images/commit/c908fd258927ff5d5316790fbdef7462ac474915))
+
 ## [0.3.9](https://github.com/jr200-labs/actions-runner-images/compare/v0.3.8...v0.3.9) (2026-11-30)
 
 
