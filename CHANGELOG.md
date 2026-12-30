@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.11](https://github.com/jr200-labs/actions-runner-images/compare/v0.3.10...v0.3.11) (2026-12-30)
+
+
+### Bug Fixes
+
+* **image:** let the runner acquire the Bazel install lock ([#100](https://github.com/jr200-labs/actions-runner-images/issues/100)) ([59be53d](https://github.com/jr200-labs/actions-runner-images/commit/59be53d1a50e94f979dbaa20cff851804ee1257d))
+
 ## [0.3.10](https://github.com/jr200-labs/actions-runner-images/compare/v0.3.9...v0.3.10) (2026-12-30)
 
 
