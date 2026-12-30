@@ -137,16 +137,15 @@ RUN case "$TARGETARCH" in \
     esac \
     && tool="/opt/runner-toolchains/bazel/$BAZEL_VERSION" \
     && install -d -m 0755 "$tool" \
-    && install -d -m 0755 -o runner -g runner "$tool/install" \
     && curl --fail --show-error --location --retry 5 --connect-timeout 10 --max-time 120 \
        "https://releases.bazel.build/$BAZEL_VERSION/release/bazel-$BAZEL_VERSION-linux-$bazel_arch" \
        -o "$tool/bazel-real" \
     && printf '%s  %s\n' "$checksum" "$tool/bazel-real" > "$tool/bazel.sha256" \
     && sha256sum --check --strict "$tool/bazel.sha256" \
-    && chmod 0755 "$tool/bazel-real"
-
-USER runner
-RUN tool="/opt/runner-toolchains/bazel/$BAZEL_VERSION" \
+    && chmod 0755 "$tool/bazel-real" \
     && test "$("$tool/bazel" --version)" = "bazel $BAZEL_VERSION" \
     && "$tool/bazel" --batch version
-RUN cache_probe=$(mktemp -d /home/runner/.cache/write-test.XXXXXX) && rmdir "$cache_probe"
+
+USER runner
+RUN "/opt/runner-toolchains/bazel/$BAZEL_VERSION/bazel" --batch version \
+    && cache_probe=$(mktemp -d /home/runner/.cache/write-test.XXXXXX) && rmdir "$cache_probe"
