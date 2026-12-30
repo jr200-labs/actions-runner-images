@@ -141,7 +141,8 @@ RUN case "$TARGETARCH" in \
     && curl --fail --show-error --location --retry 5 --connect-timeout 10 --max-time 120 \
        "https://releases.bazel.build/$BAZEL_VERSION/release/bazel-$BAZEL_VERSION-linux-$bazel_arch" \
        -o "$tool/bazel-real" \
-    && printf '%s  %s\n' "$checksum" "$tool/bazel-real" | sha256sum --check --strict \
+    && printf '%s  %s\n' "$checksum" "$tool/bazel-real" > "$tool/bazel.sha256" \
+    && sha256sum --check --strict "$tool/bazel.sha256" \
     && chmod 0755 "$tool/bazel-real"
 
 USER runner
